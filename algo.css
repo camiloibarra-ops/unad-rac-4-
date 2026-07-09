@@ -1,0 +1,166 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --primary:#0d47a1;
+    --primary-600:#1565c0;
+    --accent:#2196f3;
+    --muted:#6b7280;
+    --glass: rgba(255,255,255,0.6);
+    --radius:12px;
+    --container:1100px;
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+
+*{transition:background-color .18s ease,color .18s ease,transform .18s ease}
+
+body{
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,var(--bg),#eef2f7);
+    color:#111827;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+}
+
+header{
+    background:linear-gradient(90deg,var(--primary),var(--primary-600));
+    position:sticky;top:0;z-index:1000;
+    backdrop-filter: blur(6px);
+    box-shadow:0 6px 18px rgba(13,71,161,0.12);
+}
+
+.navbar{
+    max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+}
+
+.navbar h1{color:#fff;font-size:20px;letter-spacing:.4px;font-weight:600}
+
+.navbar ul{list-style:none;display:flex;gap:22px;align-items:center}
+
+.navbar a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+
+.navbar a:hover{background:rgba(255,255,255,0.06)}
+
+.navbar a:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:2px}
+
+.navbar a.active{background:rgba(255,255,255,0.12);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* Nav toggle (mobile) */
+.nav-toggle{display:none;background:transparent;border:0;color:inherit;padding:6px 8px;cursor:pointer}
+.nav-toggle .hamburger{display:inline-block;width:26px;height:2px;background:#fff;position:relative;border-radius:2px}
+.nav-toggle .hamburger::before,.nav-toggle .hamburger::after{content:'';position:absolute;left:0;width:26px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s}
+.nav-toggle .hamburger::before{top:-8px}
+.nav-toggle .hamburger::after{top:8px}
+
+.nav-menu{display:block}
+
+/* Mobile behavior */
+@media(max-width:900px){
+    .nav-toggle{display:block}
+    .nav-menu{position:absolute;top:64px;right:18px;left:18px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.96));border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px rgba(2,6,23,0.08);transform-origin:top;transform:scaleY(0);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .18s}
+    .nav-menu.open{transform:scaleY(1);opacity:1;pointer-events:auto}
+    .nav-menu ul{display:flex;flex-direction:column;gap:10px;padding:8px 4px}
+    .navbar h1{font-size:18px}
+}
+
+/* Animate hamburger when open */
+.nav-toggle[aria-expanded="true"] .hamburger{background:transparent}
+.nav-toggle[aria-expanded="true"] .hamburger::before{transform:translateY(8px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .hamburger::after{transform:translateY(-8px) rotate(-45deg)}
+
+/* Hero subtle float */
+.hero .contenido{animation:float 8s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* Footer improvement */
+footer{display:block}
+footer .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+footer p{margin:0}
+
+.hero{min-height:68vh;display:flex;align-items:center;text-align:center;color:var(--surface);background:linear-gradient(rgba(7,21,63,0.55),rgba(7,21,63,0.45)),url("img/fondo.svg") center/cover no-repeat}
+
+.contenido{width:90%;max-width:900px;margin:0 auto;padding:40px 0}
+
+.hero h2{font-size:44px;margin-bottom:14px;font-weight:700;line-height:1.05}
+
+.hero p{font-size:18px;color:var(--glass);max-width:720px;margin:0 auto 26px}
+
+.boton{display:inline-block;background:var(--accent);color:white;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(33,150,243,0.18)}
+
+.boton:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(21,101,192,0.14)}
+
+section{max-width:var(--container);margin:60px auto;padding:48px 20px}
+
+section h2{text-align:center;color:var(--primary);margin-bottom:28px;font-size:32px}
+
+section img{width:100%;max-width:780px;display:block;margin:18px auto;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.08)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+
+.card{background:var(--surface);padding:26px;border-radius:14px;text-align:center;box-shadow:0 6px 20px rgba(13,71,161,0.06);transition:transform .25s,box-shadow .25s}
+
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(13,71,161,0.08)}
+
+.card h3{color:var(--primary);margin-bottom:10px}
+
+.resource-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:8px;
+}
+
+.resource-card{
+    display:block;
+    padding:22px;
+    background:var(--surface);
+    border:1px solid rgba(13,71,161,0.08);
+    border-radius:14px;
+    text-decoration:none;
+    color:inherit;
+    box-shadow:0 8px 24px rgba(13,71,161,0.05);
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.resource-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 34px rgba(13,71,161,0.1);
+}
+
+.resource-card h3{color:var(--primary);margin-bottom:8px}
+
+.resource-card p{color:var(--muted);font-size:15px;line-height:1.5}
+
+ol{max-width:820px;margin:0 auto;font-size:17px;color:var(--muted);padding-left:18px}
+
+ol li{margin-bottom:14px}
+
+iframe{display:block;width:100%;max-width:960px;height:520px;margin:20px auto;border-radius:14px;box-shadow:0 12px 40px rgba(2,6,23,0.08);border:0}
+
+footer{background:linear-gradient(90deg,var(--primary),var(--primary-600));color:white;padding:48px 20px}
+
+footer h2{margin-bottom:12px}
+
+footer p{margin:6px 0;color:rgba(255,255,255,0.9)}
+
+/* Utility container for centered content */
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+@media(max-width:900px){
+    .hero h2{font-size:34px}
+    .hero p{font-size:15px}
+    iframe{height:360px}
+}
+
+@media(max-width:600px){
+    .navbar{flex-direction:column;gap:8px}
+    .navbar ul{flex-direction:column;margin:8px 0}
+    .hero{min-height:56vh}
+    iframe{height:260px}
+}
